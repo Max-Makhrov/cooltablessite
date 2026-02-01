@@ -1,0 +1,7 @@
+<svg width="75" height="82" viewBox="0 0 75 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect y="25" width="75" height="57" fill="#F4B400"/>
+<rect y="22" width="75" height="23" fill="black"/>
+<path d="M0 0L25 45H0V0Z" fill="black"/>
+<path d="M75 0L50 45H75V0Z" fill="black"/>
+<rect x="25" y="45" width="25" height="37" fill="black"/>
+</svg>

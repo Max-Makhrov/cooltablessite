@@ -1,0 +1,103 @@
+/* CSS Variables */
+:root {
+	/* Colors - based on Google Sites aesthetic */
+	--color-primary: #1a73e8;
+	--color-primary-hover: #1557b0;
+	--color-text: #202124;
+	--color-text-secondary: #666;
+	--color-text-muted: #999;
+	--color-background: #fff;
+	--color-background-alt: #f8f9fa;
+	--color-border: #e5e5e5;
+
+	/* Typography */
+	--font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+	--font-size-base: 16px;
+	--font-size-sm: 0.875rem;
+	--font-size-xs: 0.75rem;
+	--font-size-lg: 1.125rem;
+	--font-size-xl: 1.5rem;
+	--font-size-2xl: 2rem;
+	--line-height: 1.6;
+
+	/* Spacing */
+	--spacing-xs: 0.25rem;
+	--spacing-sm: 0.5rem;
+	--spacing-md: 1rem;
+	--spacing-lg: 1.5rem;
+	--spacing-xl: 2rem;
+	--spacing-2xl: 3rem;
+
+	/* Layout */
+	--max-width: 1200px;
+	--border-radius: 4px;
+
+	/* Transitions */
+	--transition-fast: 0.15s ease;
+	--transition-normal: 0.2s ease;
+}
+
+/* CSS Reset */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	font-size: var(--font-size-base);
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	font-family: var(--font-family);
+	line-height: var(--line-height);
+	color: var(--color-text);
+	background-color: var(--color-background);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+a {
+	color: var(--color-primary);
+	text-decoration: none;
+}
+
+a:hover {
+	color: var(--color-primary-hover);
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	line-height: 1.2;
+	font-weight: 600;
+}
+
+/* Responsive Breakpoints (use in component styles):
+   - Mobile: max-width: 480px
+   - Tablet: max-width: 768px
+   - Desktop: max-width: 1024px
+   - Wide: min-width: 1200px
+*/
