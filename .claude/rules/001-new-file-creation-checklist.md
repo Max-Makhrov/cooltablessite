@@ -1,0 +1,34 @@
+# 001 — New File Creation Checklist
+
+- [ ] File name matches content
+- [ ] File/folder structure clean
+- [ ] TypeScript used, types strict
+- [ ] Svelte syntax new (`$state`, `$derived`, `$effect`, etc.)
+- [ ] No unused code
+- [ ] CSS minimal, scoped
+- [ ] Vars, classes have clear names
+- [ ] ARIA tags for accessibility
+- [ ] Tab order logical
+- [ ] Responsive / mobile-first
+- [ ] Use `rem`/`em` sizes
+- [ ] Images have alt text
+- [ ] `async`/`await` for async
+- [ ] Delay/spinner for loading states
+- [ ] SSR ready
+- [ ] Meta tags for SEO
+- [ ] Use semantic HTML tags
+- [ ] DRY code
+- [ ] Functions/components reusable
+- [ ] Props/slots typed
+- [ ] Big/tap-friendly targets
+- [ ] Test edge cases
+- [ ] Handle `null`/`undefined`
+- [ ] Avoid magic numbers
+- [ ] Keyboard navigation works
+- [ ] Use custom Svelte actions
+- [ ] Svelte store if shared state
+- [ ] `autocomplete="off"` where needed
+- [ ] Error handling/logging clean
+- [ ] Docs/comments as needed
+- [ ] Remove TODOs/FIXMEs
+- [ ] Export only used things
