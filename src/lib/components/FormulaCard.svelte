@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Link from './Link.svelte';
 	import type { Formula } from '$lib/formulas';
 
 	interface Props {
@@ -46,9 +47,7 @@
 				{copied ? 'Copied!' : 'Copy'}
 			</button>
 			{#if formula.spreadsheet}
-				<a href={formula.spreadsheet} target="_blank" rel="noopener" class="btn btn-open">
-					Open Sheet
-				</a>
+				<Link href={formula.spreadsheet} class="btn btn-open">Open Sheet</Link>
 			{/if}
 		</div>
 	</div>
@@ -66,7 +65,7 @@
 	}
 
 	.formula-card:hover {
-		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+		box-shadow: var(--shadow-sm);
 	}
 
 	.formula-image {
@@ -96,10 +95,10 @@
 	.formula-category {
 		font-size: var(--font-size-xs);
 		background: transparent;
-		color: var(--color-primary);
+		color: var(--color-accent-text);
 		padding: 2px 8px;
 		border-radius: 12px;
-		border: 1px solid var(--color-primary);
+		border: 1px solid var(--color-accent-text);
 	}
 
 	.formula-parameters {
@@ -117,7 +116,7 @@
 		font-size: var(--font-size-sm);
 		color: var(--color-text-secondary);
 		margin-bottom: var(--spacing-md);
-		line-height: 1.5;
+		line-height: var(--line-height);
 	}
 
 	.formula-actions {
@@ -125,7 +124,7 @@
 		gap: var(--spacing-sm);
 	}
 
-	.btn {
+	.formula-actions :global(.btn) {
 		padding: var(--spacing-sm) var(--spacing-md);
 		font-size: var(--font-size-sm);
 		border-radius: var(--border-radius);
@@ -133,23 +132,23 @@
 		transition: background var(--transition-fast);
 	}
 
-	.btn-copy {
+	.formula-actions :global(.btn-copy) {
 		background: var(--color-primary);
 		color: white;
 		border: none;
 	}
 
-	.btn-copy:hover {
+	.formula-actions :global(.btn-copy:hover) {
 		background: var(--color-primary-hover);
 	}
 
-	.btn-open {
+	.formula-actions :global(.btn-open) {
 		background: transparent;
 		border: 1px solid var(--color-border);
 		color: var(--color-text);
 	}
 
-	.btn-open:hover {
+	.formula-actions :global(.btn-open:hover) {
 		background: var(--color-background-alt);
 	}
 </style>

@@ -5,19 +5,23 @@
 	--color-primary-hover: #1557b0;
 	--color-text: #202124;
 	--color-text-secondary: #666;
-	--color-text-muted: #999;
+	--color-text-muted: #767676;
 	--color-background: #fff;
 	--color-background-alt: #f8f9fa;
 	--color-border: #e5e5e5;
+	--color-accent: #f4b400;
+	--color-accent-text: #7a5a00;
 
 	/* Typography */
 	--font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-	--font-size-base: 16px;
+	--font-size-base: 100%;
 	--font-size-sm: 0.875rem;
 	--font-size-xs: 0.75rem;
 	--font-size-lg: 1.125rem;
 	--font-size-xl: 1.5rem;
 	--font-size-2xl: 2rem;
+	--font-size-3xl: 2.5rem;
+	--font-size-4xl: 3rem;
 	--line-height: 1.6;
 
 	/* Spacing */
@@ -27,10 +31,18 @@
 	--spacing-lg: 1.5rem;
 	--spacing-xl: 2rem;
 	--spacing-2xl: 3rem;
+	--spacing-3xl: 4rem;
 
 	/* Layout */
 	--max-width: 1200px;
 	--border-radius: 4px;
+
+	/* Shadows */
+	--shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.2);
+	--shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+	/* Overlay */
+	--color-overlay: rgba(255, 255, 255, 0.9);
 
 	/* Transitions */
 	--transition-fast: 0.15s ease;
@@ -78,6 +90,12 @@ a:hover {
 	color: var(--color-primary-hover);
 }
 
+/* Focus styles for keyboard navigation */
+:focus-visible {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 2px;
+}
+
 button,
 input,
 select,
@@ -101,3 +119,21 @@ h6 {
    - Desktop: max-width: 1024px
    - Wide: min-width: 1200px
 */
+
+/* Responsive font scaling */
+@media (max-width: 768px) {
+	:root {
+		--font-size-2xl: 1.75rem;
+		--font-size-3xl: 2rem;
+		--font-size-4xl: 2.5rem;
+	}
+}
+
+@media (max-width: 480px) {
+	:root {
+		--font-size-xl: 1.25rem;
+		--font-size-2xl: 1.5rem;
+		--font-size-3xl: 1.75rem;
+		--font-size-4xl: 2rem;
+	}
+}

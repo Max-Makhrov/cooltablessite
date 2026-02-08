@@ -22,7 +22,8 @@
 	</div>
 	<button class="nav-btn next" onclick={next} aria-label="Next image">&gt;</button>
 	<div class="dots">
-		{#each images as _, i}
+		<!-- eslint-disable-next-line @typescript-eslint/no-unused-vars -->
+		{#each images as _, i (i)}
 			<button
 				class="dot"
 				class:active={i === currentIndex}
@@ -43,7 +44,7 @@
 	.image-container {
 		overflow: hidden;
 		border-radius: var(--border-radius);
-		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+		box-shadow: var(--shadow-md);
 	}
 
 	.image-container img {
@@ -56,54 +57,56 @@
 		position: absolute;
 		top: 50%;
 		transform: translateY(-50%);
-		background: rgba(255, 255, 255, 0.9);
+		background: var(--color-overlay);
 		border: none;
-		width: 40px;
-		height: 40px;
+		width: var(--spacing-xl);
+		height: var(--spacing-xl);
 		border-radius: 50%;
 		cursor: pointer;
-		font-size: 18px;
-		box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+		font-size: var(--font-size-lg);
+		box-shadow: var(--shadow-sm);
+		transition: background var(--transition-fast);
 	}
 
 	.nav-btn:hover {
-		background: white;
+		background: var(--color-background);
 	}
 
 	.prev {
-		left: -20px;
+		left: calc(-1 * var(--spacing-lg));
 	}
 
 	.next {
-		right: -20px;
+		right: calc(-1 * var(--spacing-lg));
 	}
 
 	.dots {
 		display: flex;
 		justify-content: center;
-		gap: 8px;
+		gap: var(--spacing-sm);
 		margin-top: var(--spacing-md);
 	}
 
 	.dot {
-		width: 10px;
-		height: 10px;
+		width: var(--spacing-sm);
+		height: var(--spacing-sm);
 		border-radius: 50%;
 		border: none;
 		background: var(--color-border);
 		cursor: pointer;
+		transition: background var(--transition-fast);
 	}
 
 	.dot.active {
-		background: var(--color-primary);
+		background: var(--color-accent);
 	}
 
 	@media (max-width: 640px) {
 		.prev {
-			left: 8px;
+			left: var(--spacing-sm);
 		}
 		.next {
-			right: 8px;
+			right: var(--spacing-sm);
 		}
 	}
 </style>

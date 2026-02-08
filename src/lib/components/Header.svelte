@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Link from './Link.svelte';
 	import Navigation from './Navigation.svelte';
 
 	let mobileMenuOpen = $state(false);
@@ -14,9 +15,9 @@
 
 <header class="header">
 	<div class="header-content">
-		<a href="/" class="logo">
+		<Link href="/" class="logo">
 			<img src="/logo.png" alt="CoolTables" />
-		</a>
+		</Link>
 
 		<button
 			class="hamburger"
@@ -36,20 +37,20 @@
 
 <style>
 	.header {
-		background: #fff;
-		border-bottom: 1px solid #e5e5e5;
-		padding: 0.75rem 1rem;
+		background: var(--color-background);
+		border-bottom: 1px solid var(--color-border);
+		padding: var(--spacing-sm) var(--spacing-md);
 	}
 
 	.header-content {
-		max-width: 1200px;
+		max-width: var(--max-width);
 		margin: 0 auto;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 	}
 
-	.logo img {
+	.header-content :global(.logo img) {
 		height: 40px;
 		width: auto;
 	}
@@ -70,9 +71,9 @@
 	.hamburger span {
 		width: 100%;
 		height: 3px;
-		background: #333;
+		background: var(--color-text);
 		border-radius: 2px;
-		transition: all 0.3s ease;
+		transition: all var(--transition-normal);
 	}
 
 	.hamburger.open span:nth-child(1) {

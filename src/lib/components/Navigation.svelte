@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Link from './Link.svelte';
+
 	interface Props {
 		mobile?: boolean;
 		onNavigate?: () => void;
@@ -19,24 +21,24 @@
 
 <nav class="nav" class:mobile class:open={mobile}>
 	{#each navLinks as link (link.href)}
-		<a href={link.href} class="nav-link" onclick={handleClick}>{link.label}</a>
+		<Link href={link.href} class="nav-link" onclick={handleClick}>{link.label}</Link>
 	{/each}
 </nav>
 
 <style>
 	.nav {
 		display: flex;
-		gap: 1.5rem;
+		gap: var(--spacing-lg);
 	}
 
-	.nav-link {
-		color: #333;
+	.nav :global(.nav-link) {
+		color: var(--color-text);
 		text-decoration: none;
 		font-weight: 500;
 	}
 
-	.nav-link:hover {
-		color: #1a73e8;
+	.nav :global(.nav-link:hover) {
+		color: var(--color-primary);
 	}
 
 	@media (max-width: 768px) {
@@ -46,9 +48,9 @@
 			right: -100%;
 			width: 250px;
 			height: 100vh;
-			background: #fff;
+			background: var(--color-background);
 			flex-direction: column;
-			padding: 80px 2rem 2rem;
+			padding: 80px var(--spacing-xl) var(--spacing-xl);
 			box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
 			transition: right 0.3s ease;
 			z-index: 100;
@@ -58,10 +60,10 @@
 			right: 0;
 		}
 
-		.nav-link {
-			font-size: 1.1rem;
+		.nav :global(.nav-link) {
+			font-size: var(--font-size-lg);
 			padding: 0.75rem 0;
-			border-bottom: 1px solid #eee;
+			border-bottom: 1px solid var(--color-border);
 		}
 	}
 </style>

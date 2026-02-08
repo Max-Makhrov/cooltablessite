@@ -4,7 +4,7 @@
 
 <SEO title="CoolTables Support" description="Get help with CoolTables Google Sheets addon" />
 
-<main class="help-page">
+<div class="help-page">
 	<h1>CoolTables Support</h1>
 	<p>Need help with CoolTables? Fill out the form below and we'll get back to you.</p>
 
@@ -16,23 +16,23 @@
 			Loading…
 		</iframe>
 	</div>
-</main>
+</div>
 
 <style>
 	.help-page {
 		max-width: 800px;
 		margin: 0 auto;
-		padding: 2rem 1rem;
+		padding: var(--spacing-xl) var(--spacing-md);
 		text-align: center;
 	}
 
 	h1 {
-		margin-bottom: 0.5rem;
+		margin-bottom: var(--spacing-sm);
 	}
 
 	p {
-		color: var(--text-secondary, #666);
-		margin-bottom: 2rem;
+		color: var(--color-text-secondary);
+		margin-bottom: var(--spacing-xl);
 	}
 
 	.form-container {
@@ -50,7 +50,7 @@
 
 	@media (max-width: 480px) {
 		.help-page {
-			padding: 1rem 0.5rem;
+			padding: var(--spacing-md) var(--spacing-sm);
 		}
 
 		.form-container iframe {

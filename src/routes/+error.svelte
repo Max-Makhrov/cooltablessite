@@ -1,11 +1,12 @@
 <script lang="ts">
+	import Link from '$lib/components/Link.svelte';
 	import { page } from '$app/state';
 </script>
 
 <div class="error-page">
 	<h1>{page.status}</h1>
 	<p>{page.error?.message || 'Page not found'}</p>
-	<a href="/">← Back to Home</a>
+	<Link href="/">← Back to Home</Link>
 </div>
 
 <style>
@@ -16,27 +17,27 @@
 		justify-content: center;
 		min-height: 60vh;
 		text-align: center;
-		padding: 2rem;
+		padding: var(--spacing-xl);
 	}
 
 	h1 {
-		font-size: 4rem;
-		color: #333;
-		margin-bottom: 0.5rem;
+		font-size: var(--font-size-4xl);
+		color: var(--color-text);
+		margin-bottom: var(--spacing-sm);
 	}
 
 	p {
-		color: #666;
-		margin-bottom: 2rem;
-		font-size: 1.2rem;
+		color: var(--color-text-secondary);
+		margin-bottom: var(--spacing-xl);
+		font-size: var(--font-size-lg);
 	}
 
-	a {
-		color: #1a73e8;
+	.error-page :global(a) {
+		color: var(--color-primary);
 		text-decoration: none;
 	}
 
-	a:hover {
+	.error-page :global(a:hover) {
 		text-decoration: underline;
 	}
 </style>

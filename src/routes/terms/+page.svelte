@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { SEO } from '$lib/components';
+	import { resolve } from '$app/paths';
 </script>
 
 <SEO title="Terms of Service" description="Terms of Service for CoolTables" />
@@ -26,7 +27,10 @@
 
 	<section>
 		<h2>3. Use of the Add-on</h2>
-		<p>You agree to use the Add-on only for lawful purposes and in accordance with these Terms. You agree not to:</p>
+		<p>
+			You agree to use the Add-on only for lawful purposes and in accordance with these Terms. You
+			agree not to:
+		</p>
 		<ul>
 			<li>Use the Add-on in any way that violates applicable laws or regulations</li>
 			<li>Attempt to reverse engineer, decompile, or disassemble the Add-on</li>
@@ -70,7 +74,9 @@
 	<section>
 		<h2>8. Contact</h2>
 		<p>
-			For questions about these Terms, please visit our <a href="/addons/cooltables/help">support page</a>.
+			For questions about these Terms, please visit our <a href={resolve('/addons/cooltables/help')}
+				>support page</a
+			>.
 		</p>
 	</section>
 </div>
@@ -79,44 +85,44 @@
 	.terms {
 		max-width: 800px;
 		margin: 0 auto;
-		padding: 2rem;
+		padding: var(--spacing-xl);
 	}
 
 	h1 {
 		color: var(--color-text);
-		margin-bottom: 0.5rem;
+		margin-bottom: var(--spacing-sm);
 	}
 
 	.updated {
-		color: #666;
-		font-size: 0.9rem;
-		margin-bottom: 2rem;
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-sm);
+		margin-bottom: var(--spacing-xl);
 	}
 
 	section {
-		margin-bottom: 2rem;
+		margin-bottom: var(--spacing-xl);
 	}
 
 	h2 {
 		color: var(--color-text);
-		font-size: 1.25rem;
-		margin-bottom: 0.75rem;
+		font-size: var(--font-size-lg);
+		margin-bottom: var(--spacing-md);
 	}
 
 	p {
-		line-height: 1.6;
-		color: #444;
+		line-height: var(--line-height);
+		color: var(--color-text-secondary);
 	}
 
 	ul {
-		margin: 1rem 0;
-		padding-left: 1.5rem;
+		margin: var(--spacing-md) 0;
+		padding-left: var(--spacing-lg);
 	}
 
 	li {
-		line-height: 1.6;
-		color: #444;
-		margin-bottom: 0.5rem;
+		line-height: var(--line-height);
+		color: var(--color-text-secondary);
+		margin-bottom: var(--spacing-sm);
 	}
 
 	a {

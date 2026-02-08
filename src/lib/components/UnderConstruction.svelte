@@ -1,11 +1,13 @@
 <script lang="ts">
+	import Link from './Link.svelte';
+
 	let { title = 'Under Construction' } = $props();
 </script>
 
 <div class="under-construction">
 	<h1>{title}</h1>
 	<p>This page is coming soon.</p>
-	<a href="/">← Back to Home</a>
+	<Link href="/">← Back to Home</Link>
 </div>
 
 <style>
@@ -16,26 +18,26 @@
 		justify-content: center;
 		min-height: 60vh;
 		text-align: center;
-		padding: 2rem;
+		padding: var(--spacing-xl);
 	}
 
 	h1 {
-		font-size: 2rem;
-		color: #333;
-		margin-bottom: 1rem;
+		font-size: var(--font-size-2xl);
+		color: var(--color-text);
+		margin-bottom: var(--spacing-md);
 	}
 
 	p {
-		color: #666;
-		margin-bottom: 2rem;
+		color: var(--color-text-secondary);
+		margin-bottom: var(--spacing-xl);
 	}
 
-	a {
-		color: #1a73e8;
+	.under-construction :global(a) {
+		color: var(--color-primary);
 		text-decoration: none;
 	}
 
-	a:hover {
+	.under-construction :global(a:hover) {
 		text-decoration: underline;
 	}
 </style>

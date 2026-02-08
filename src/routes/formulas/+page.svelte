@@ -14,7 +14,7 @@
 	<meta name="description" content="Browse and copy useful Google Sheets formulas" />
 </svelte:head>
 
-<main class="formulas-page">
+<div class="formulas-page">
 	<header class="page-header">
 		<h1>Formulas Collection</h1>
 		<p>Browse and copy useful Google Sheets formulas</p>
@@ -24,6 +24,7 @@
 		<input
 			type="search"
 			placeholder="Search formulas..."
+			aria-label="Search formulas"
 			bind:value={query}
 			class="search-input"
 		/>
@@ -39,11 +40,11 @@
 	{#if filteredFormulas.length === 0}
 		<p class="no-results">No formulas found matching "{query}"</p>
 	{/if}
-</main>
+</div>
 
 <style>
 	.formulas-page {
-		max-width: 1200px;
+		max-width: var(--max-width);
 		margin: 0 auto;
 		padding: var(--spacing-lg);
 	}
@@ -78,12 +79,13 @@
 		font-size: var(--font-size-base);
 		border: 1px solid var(--color-border);
 		border-radius: var(--border-radius);
-		outline: none;
 		transition: border-color var(--transition-fast);
 	}
 
 	.search-input:focus {
 		border-color: var(--color-primary);
+		outline: 2px solid var(--color-primary);
+		outline-offset: -1px;
 	}
 
 	.results-count {

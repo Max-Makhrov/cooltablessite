@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Link from '$lib/components/Link.svelte';
 	import SEO from '$lib/components/SEO.svelte';
 </script>
 
@@ -7,24 +8,31 @@
 	description="Crafting Innovative Business Solutions. Powerful tools and formulas for Google Sheets."
 />
 
-<main class="hero">
+<section class="hero">
 	<img src="/logo.png" alt="CoolTables Logo" class="hero-logo" />
 	<h1>CoolTables</h1>
 	<p class="tagline">Crafting Innovative Business Solutions</p>
 	<p class="description">Powerful tools and formulas for Google Sheets</p>
 	<div class="cta-buttons">
-		<a href="https://workspace.google.com/marketplace/app/cooltables/542146021064" class="btn btn-primary" target="_blank" rel="noopener">
+		<a
+			href="https://workspace.google.com/marketplace/app/cooltables/542146021064"
+			class="btn btn-primary"
+			target="_blank"
+			rel="noopener"
+		>
 			Get the Addon
 		</a>
-		<a href="/formulas" class="btn btn-secondary">
-			Browse Formulas
-		</a>
+		<Link href="/formulas" class="btn btn-secondary">Browse Formulas</Link>
 	</div>
-</main>
+</section>
 
 <section class="about">
 	<h2>About CoolTables</h2>
-	<p>CoolTables is a Google Sheets addon that brings powerful custom formulas and tools to your spreadsheets. Save time with ready-to-use functions for data analysis, formatting, and automation.</p>
+	<p>
+		CoolTables is a Google Sheets addon that brings powerful custom formulas and tools to your
+		spreadsheets. Save time with ready-to-use functions for data analysis, formatting, and
+		automation.
+	</p>
 </section>
 
 <section class="testimonials">
@@ -66,7 +74,7 @@
 
 	.tagline {
 		font-size: var(--font-size-xl);
-		color: var(--color-primary);
+		color: var(--color-text);
 		margin-bottom: var(--spacing-sm);
 	}
 
@@ -83,44 +91,47 @@
 		justify-content: center;
 	}
 
-	.btn {
+	.cta-buttons :global(.btn) {
 		padding: var(--spacing-sm) var(--spacing-lg);
 		border-radius: var(--border-radius);
 		font-weight: 500;
 		transition: background-color var(--transition-fast);
 	}
 
-	.btn-primary {
+	.cta-buttons :global(.btn-primary) {
 		background-color: var(--color-primary);
 		color: white;
 	}
 
-	.btn-primary:hover {
+	.cta-buttons :global(.btn-primary:hover) {
 		background-color: var(--color-primary-hover);
 		color: white;
 	}
 
-	.btn-secondary {
+	.cta-buttons :global(.btn-secondary) {
 		background-color: var(--color-background-alt);
 		color: var(--color-text);
 		border: 1px solid var(--color-border);
 	}
 
-	.btn-secondary:hover {
+	.cta-buttons :global(.btn-secondary:hover) {
 		background-color: var(--color-border);
+	}
+
+	@media (max-width: 768px) {
+		.hero {
+			min-height: 50vh;
+			padding: var(--spacing-xl) var(--spacing-md);
+		}
+
+		.hero-logo {
+			width: 100px;
+		}
 	}
 
 	@media (max-width: 480px) {
 		.hero-logo {
 			width: 80px;
-		}
-
-		h1 {
-			font-size: var(--font-size-xl);
-		}
-
-		.tagline {
-			font-size: var(--font-size-lg);
 		}
 	}
 
@@ -141,7 +152,7 @@
 
 	.about p {
 		color: var(--color-text-secondary);
-		line-height: 1.6;
+		line-height: var(--line-height);
 	}
 
 	.testimonial-grid {
@@ -155,7 +166,7 @@
 		background: var(--color-background-alt);
 		padding: var(--spacing-md);
 		border-radius: var(--border-radius);
-		border-left: 3px solid var(--color-primary);
+		border-left: 3px solid var(--color-accent);
 		text-align: left;
 	}
 

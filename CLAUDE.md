@@ -3,6 +3,7 @@
 Website restoration project for CoolTables - a Google Sheets addon.
 
 ## Tech Stack
+
 - Svelte 5 (with runes)
 - SvelteKit
 - TypeScript
@@ -12,13 +13,16 @@ Website restoration project for CoolTables - a Google Sheets addon.
 - Deploy to Vercel
 
 ## Original Site Archive
+
 - HTML: `C:\Users\Asus\Documents\Code\CoolTables.online.html`
 - Assets: `C:\Users\Asus\Documents\Code\CoolTables.online_files\`
 
 ## Plan
+
 See [.claude/PLAN.md](.claude/PLAN.md) for detailed implementation checklist.
 
 ## Pages
+
 - `/` - Main page
 - `/formulas` - Under construction
 - `/about` - Under construction

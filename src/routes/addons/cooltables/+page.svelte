@@ -1,6 +1,7 @@
 <script lang="ts">
-	import SEO from '$lib/components/SEO.svelte';
 	import Carousel from '$lib/components/Carousel.svelte';
+	import Link from '$lib/components/Link.svelte';
+	import SEO from '$lib/components/SEO.svelte';
 
 	const demoImages = [
 		{ src: '/add_on_demo_1.png', alt: 'CoolTables demo - Main interface' },
@@ -14,7 +15,7 @@
 	description="CoolTables is a Google Sheets addon with powerful custom formulas and tools for data analysis, formatting, and automation."
 />
 
-<main class="hero">
+<section class="hero">
 	<img src="/logo.png" alt="CoolTables Logo" class="hero-logo" />
 	<h1>CoolTables Addon</h1>
 	<p class="tagline">Powerful Tools for Google Sheets</p>
@@ -27,7 +28,7 @@
 	>
 		Install from Marketplace
 	</a>
-</main>
+</section>
 
 <section class="demo">
 	<h2>See it in Action</h2>
@@ -41,28 +42,36 @@
 		<a
 			href="https://workspace.google.com/marketplace/app/cooltables/542146021064"
 			target="_blank"
-			rel="noopener"
-		>Get it on the Marketplace →</a>
+			rel="noopener">Get it on the Marketplace →</a
+		>
 	</p>
 	<div class="features-grid">
 		<div class="feature-card">
 			<h3>Sheets to BigQuery</h3>
-			<p>Load data effortlessly from Google Sheets™ to BigQuery with a smooth, user-friendly process.</p>
+			<p>
+				Load data effortlessly from Google Sheets™ to BigQuery with a smooth, user-friendly process.
+			</p>
 		</div>
 		<div class="feature-card">
 			<h3>Task History</h3>
-			<p>Save your settings and repeat tasks easily via the add-on menu. All tasks stored securely in Firestore.</p>
+			<p>
+				Save your settings and repeat tasks easily via the add-on menu. All tasks stored securely in
+				Firestore.
+			</p>
 		</div>
 		<div class="feature-card">
 			<h3>Range to Image</h3>
-			<p>Convert any cell range into a high-resolution screenshot—perfect for sharing and presentations.</p>
+			<p>
+				Convert any cell range into a high-resolution screenshot—perfect for sharing and
+				presentations.
+			</p>
 		</div>
 	</div>
 </section>
 
 <section class="links">
-	<a href="/addons/cooltables/help">Get Help</a>
-	<a href="/addons/cooltables/privacy-policy">Privacy Policy</a>
+	<Link href="/addons/cooltables/help">Get Help</Link>
+	<Link href="/addons/cooltables/privacy-policy">Privacy Policy</Link>
 </section>
 
 <style>
@@ -90,7 +99,7 @@
 
 	.tagline {
 		font-size: var(--font-size-xl);
-		color: var(--color-primary);
+		color: var(--color-text);
 		margin-bottom: var(--spacing-sm);
 	}
 
@@ -169,14 +178,14 @@
 	}
 
 	.feature-card h3 {
-		color: var(--color-primary);
+		color: var(--color-text);
 		margin-bottom: var(--spacing-sm);
 	}
 
 	.feature-card p {
 		color: var(--color-text-secondary);
 		font-size: var(--font-size-base);
-		line-height: 1.5;
+		line-height: var(--line-height);
 	}
 
 	.links {
@@ -186,11 +195,11 @@
 		padding: var(--spacing-lg) var(--spacing-md);
 	}
 
-	.links a {
+	.links :global(a) {
 		color: var(--color-primary);
 	}
 
-	.links a:hover {
+	.links :global(a:hover) {
 		text-decoration: underline;
 	}
 </style>
